@@ -1,5 +1,198 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DT Cyber Operations planning brief</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
 <body>
-<p>This is my GitHub TestProject placeholder.</p>
+  <div class="banner">
+    <span>Cisco / Splunk internal · pre-decisional · unclassified</span>
+    <span class="hide-print">U.S. Department of State · Diplomatic Technology · Cyber Operations</span>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Executive summary · 4 December 2026</div>
+    <h1>Agenda and talking-point framework for the Vanessa / Terrance sync</h1>
+    <p class="sub">Working agenda for Al Bowden, Deputy CIO for Cyber Operations, with evidence Bowden can take to Dr. Kelly Fletcher, CIO. This is not the customer-facing one-pager until sample fields are replaced from systems of record.</p>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#bluf">BLUF</a>
+    <a href="#strategy">Strategy</a>
+    <a href="#technical">Technical</a>
+    <a href="#run">Run-of-show</a>
+    <a href="#owners">Owners</a>
+    <button class="btn" id="print-btn" type="button">Print / PDF</button>
+  </nav>
+
+  <main>
+    <div class="grid" aria-label="Sample cycle snapshot">
+      <article class="stat">
+        <div class="sample">Sample data</div>
+        <div class="label">Central ingest footprint</div>
+        <div class="value">~20 TB</div>
+        <div class="hint">Replace with license / daily ingest from Monitoring Console</div>
+      </article>
+      <article class="stat">
+        <div class="sample">Sample data</div>
+        <div class="label">EDU credits remaining</div>
+        <div class="value">—</div>
+        <div class="hint">Pull Success Plan balance and expiration from Salesforce</div>
+      </article>
+      <article class="stat">
+        <div class="sample">Sample data</div>
+        <div class="label">RBA maturity</div>
+        <div class="value">Unset</div>
+        <div class="hint">Claim only quick start, develop, operationalize, or production</div>
+      </article>
+      <article class="stat">
+        <div class="sample">Sample data</div>
+        <div class="label">Open Sev-1</div>
+        <div class="value">Unknown</div>
+        <div class="hint">Bowden hears Sev-1s from us first, with owner and ETA</div>
+      </article>
+    </div>
+
+    <section id="bluf">
+      <div class="tag">Bottom line</div>
+      <h2>BLUF</h2>
+      <p class="lead">Give Bowden a stewardship story, not a “Splunk is up” story: CTMR is detecting and closing threats faster across a global diplomatic network, the estate is stable as ingest grows, prepaid Education credits convert into SOC capacity at no new budget, and Cisco/Splunk is executing a 30/60/90 plan against his directives.</p>
+      <p>Strategy (workforce and the Fletcher narrative) leads the Vanessa / Terrance sync. Technical is the evidence pack. Live Salesforce, Splunk ES, Support, and TSE numbers are not connected in this preview; yellow “sample data” chips mark placeholders.</p>
+      <h3>Purpose of this sync</h3>
+      <p>Align Vanessa (customer success) and Terrance Johnson (lead SE), with Luis Lector (CS / PS) and Bill Harrison, on which metrics we will pull, which numbers are ready for Bowden, and the two or three sentences he can use with Fletcher.</p>
+      <h3>Customer frame</h3>
+      <p>Bowden owns operational FISMA implementation and protection of Department information and technology for a global mission. Fletcher oversees technology for on the order of 100,000 users in 190 countries. Splunk is already an enterprise security and analytics platform at State, including cyber-protection integration paths with iPost and CyberArk. Detection engineering is on ES 8.x patterns: correlation searches, risk notables, Adaptive Response, CIM models, and a living MITRE ATT&amp;CK matrix. CIRT has a SOAR path. Bureau demand is real across DT, INR, Consular Affairs, and GTM, plus overseas posts and multiple cloud enclaves.</p>
+    </section>
+
+    <section id="strategy">
+      <div class="tag">Strategy · prior items 4 and 6</div>
+      <h2>What Bowden takes upstairs</h2>
+      <p>Outcome: a credit-to-capability story that costs the Department nothing new this cycle, and three bullets Fletcher will remember. Do not open with indexer health.</p>
+
+      <h3>S-1. Workforce enablement and Education credit ROI</h3>
+      <p><strong>Objective.</strong> Tie prepaid Department of State EDU credits — $0 new budget this cycle — to measurable SOC capacity. Splunk Success Plans include EDU credits (illustratively 700/year Standard, 2,500/year Premium; confirm entitlement in Salesforce). One credit is on the order of three hours of catalog training. TAM hours should deliver education planning, not ad-hoc catalog links.</p>
+      <p>A global CIRT cannot scale by hiring alone. Fast Lane December Fundamentals 1 and January Fundamentals 2 create a common language for hunts across posts, cloud, and bureau apps. Credential path: Splunk Core Certified User → Power User → Enterprise Security Admin.</p>
+      <ul>
+        <li><strong>Credit utilization.</strong> Remaining balance, credits burned, burn vs. expiration.</li>
+        <li><strong>Cohorts.</strong> Seats filled, remaining, no-show risk, next request window.</li>
+        <li><strong>Pipeline.</strong> Headcount by credential, mapped to CIRT Tier 1–2, detection engineering, and platform admin.</li>
+        <li><strong>Efficiency proxy.</strong> Hunt runtime, notable dwell for trained vs. untrained, “need a senior for this SPL” tickets.</li>
+        <li><strong>Use-or-explain.</strong> Unused credits are a stewardship problem for Fletcher. If burn is behind plan, the ask is a named CTMR cohort owner.</li>
+      </ul>
+      <blockquote>Talking point: “We are consuming credits the Department already paid for to put CIRT analysts through a sequenced Fast Lane path. That is capacity we do not have to buy with a new training line.”</blockquote>
+
+      <h3>S-2. Executive narrative for Bowden → Fletcher</h3>
+      <p><strong>Objective.</strong> High-signal bullets on analyst time returned, tools not bought, bureaus under the master agreement, and a posture Fletcher can defend in FISMA / cyber-operations discussions. Use native ES SOC Operations and SOAR dashboards. Do not invent a parallel scorecard. Do not quote Splunk marketing ranges as State’s results.</p>
+      <ul>
+        <li><strong>Analyst toil avoided.</strong> RBA plus SOAR returned [X] hours in 90 days (alerts no longer triaged × mean triage time, plus SOAR time-saved).</li>
+        <li><strong>Consolidation / cost avoidance.</strong> CA onboarding, DS/CTS or post forwarder growth, point solutions not renewed. Dollarize only from Salesforce / contract artifacts.</li>
+        <li><strong>Enterprise modernization.</strong> One platform spanning DT, INR, CA, and GTM. Progress this cycle: [named bureau / index / CIM domain]. Visibility, not sprawl.</li>
+        <li><strong>Optional ingest bullet.</strong> Volume is up because we can see [cloud / post firewalls / CA stack] we could not see last year. Availability remained [X%]. Pair with T-2.</li>
+      </ul>
+      <p class="note">Guardrail: Splunk’s RBA guidance notes MTTD can lengthen because the system waits for a risk threshold; remaining investigations are higher fidelity. Brief Bowden so he is not surprised. FISMA language is continuous monitoring evidence, not “we own Splunk.”</p>
+    </section>
+
+    <section id="technical">
+      <div class="tag">Technical · prior items 1, 2, 3, and 5</div>
+      <h2>Evidence pack</h2>
+      <p>Every metric has a Splunk object or a support system of record. Trend horizon: current month | prior 30 | prior 90 | year-over-year.</p>
+
+      <h3>T-1. Threat detection and security operations velocity</h3>
+      <p>Show that CTMR is ingesting diplomatic-network telemetry, promoting high-fidelity findings, and driving cycle time. Surfaces: ES Security Posture / Executive Summary, SOC Operations, Risk Analysis, SOAR analyst-queue playbooks.</p>
+      <ul>
+        <li><strong>Telemetry volume.</strong> Daily ingest vs. ~20 TB footprint; domestic / overseas post / cloud if indexes allow. Name each new feed.</li>
+        <li><strong>Risk notables.</strong> ES findings vs. RBA risk notables. Risk Notable fires when user, asset, post, or service account crosses threshold.</li>
+        <li><strong>Triage / resolution.</strong> ES Mean Time to Triage and Mean Time to Resolution, plus investigations created and assigned vs. unassigned.</li>
+        <li><strong>Dispositions.</strong> FP incorrect logic vs. inaccurate data vs. TP suspicious vs. suspicious-but-expected.</li>
+        <li><strong>ATT&amp;CK coverage.</strong> Percent of tactics/techniques with an enabled CIM-mapped detection. Gaps feed the TAM roadmap, not a shame slide.</li>
+        <li><strong>Automation.</strong> Adaptive Response / SOAR invocations, time to enrichment, authorized containment. SOAR dashboard: time saved, artifacts enriched.</li>
+      </ul>
+      <p>State RBA level honestly (quick start → development → operationalize → production). Asset and identity completeness (post, bureau, diplomat vs. locally employed staff vs. contractor) is a technical dependency for RBA.</p>
+
+      <h3>T-2. Platform stability, ingest expansion, and TSE well checks</h3>
+      <p>Ingest going up is success only if search factor, replication, and concurrency stay healthy.</p>
+      <ul>
+        <li><strong>TSE well checks (30 days).</strong> Cluster manager, peers, SH captaincy, disk/CPU/memory, skipped searches, freeze/roll. Attach the TSE summary.</li>
+        <li><strong>Monitoring Console.</strong> Clustering status and service activity (fixup backlog to zero; search factor met). Anomalies: indexing ready, replication, IOWait. Saturated queues at high rate = capacity; at low rate = config or I/O — do not brief more indexers until that split is made.</li>
+        <li><strong>Ingest trajectory.</strong> Daily GB/TB vs. license and baseline; 30/90/YoY; one sentence per new feed.</li>
+        <li><strong>Search and DMA.</strong> SH availability, skipped-search %, concurrent saturation, acceleration lag on Authentication, Network, Endpoint, Malware.</li>
+        <li><strong>Retention / cache if on the roadmap.</strong> ES-class local working set guidance is ~90 days of indexed data (30 general; 7–10 day floor). A 14-day fast tier is a constraint if UEBA/RBA lookbacks lengthen — do not open that debate in Fletcher bullets unless already on the TAM plan.</li>
+      </ul>
+
+      <h3>T-3. Support case velocity and engineering resolution</h3>
+      <p>System of record: Splunk Support plus Salesforce cases. We are not hiding Sev-1s; we open work before CIRT feels pain.</p>
+      <ul>
+        <li>Opened vs. closed this cycle, backlog age, reopens.</li>
+        <li>Mean and median TTR by Sev-1 / 2 / 3; still-open aging. State Success Plan tier.</li>
+        <li>Proactive vs. reactive: TAM / SE / TSE cases from well checks before SOC impact.</li>
+        <li>Repeating product themes mapped onto T-4 so Support is not a graveyard.</li>
+      </ul>
+
+      <h3>T-4. TAM and 30/60/90-day engineering roadmap</h3>
+      <p>Named bench: Terrance Johnson (lead SE), Luis Lector (CS / PS), Bill Harrison, plus TSE cadence. Security TAM coverage is architecture, ES/RBA, investigations, UEBA, threat intel, assets/identities, hunt/IR, and use cases.</p>
+      <ul>
+        <li><strong>Last 30.</strong> Pipeline routing, index retention, hunt query optimization, TSE closeouts. List three dated wins.</li>
+        <li><strong>30–60.</strong> DMA for CIM domains ES actually searches; risk objects and Adaptive Response; Consular Affairs onboarding (indexes, CIM, identity, UF/HEC). Identity/asset completeness for RBA.</li>
+        <li><strong>60–90.</strong> INR / GTM / remaining CA apps under the master agreement; RBA level-up; SOAR playbooks for repeating CIRT procedures; education cohort 2. Optional retention conversation if 14-day fast storage will constrain long lookbacks.</li>
+      </ul>
+      <p>Joint roadmap every two weeks with CTMR engineering. Unused ODS credits go to a named advisory (RBA, CIM, or CA onboarding).</p>
+    </section>
+
+    <section id="run">
+      <div class="tag">Prep</div>
+      <h2>Sync run-of-show (45–60 minutes)</h2>
+      <ol>
+        <li>S-2 three-bullet Fletcher narrative — lock wording (10)</li>
+        <li>S-1 EDU / Fast Lane / credential funnel (8)</li>
+        <li>T-1 detection velocity — which ES dashboards to screenshot (10)</li>
+        <li>T-2 stability and ingest — TSE packet (8)</li>
+        <li>T-3 cases, especially Sev-1/2 Bowden may already know (5)</li>
+        <li>T-4 30/60/90 owners and dates (8)</li>
+        <li>Assign data pulls and the one-pager owner (5)</li>
+      </ol>
+
+      <h3>Decisions in this sync</h3>
+      <div class="checks">
+        <label><input type="checkbox" data-id="d1" /> Freeze the three Fletcher bullets, including whether ingest-as-coverage is in.</label>
+        <label><input type="checkbox" data-id="d2" /> Confirm EDU balance, expiration, and whether unused credits escalate as stewardship risk.</label>
+        <label><input type="checkbox" data-id="d3" /> Name the RBA maturity level we will claim.</label>
+        <label><input type="checkbox" data-id="d4" /> Disclose or withhold any open Sev-1/2.</label>
+        <label><input type="checkbox" data-id="d5" /> CA onboarding: promised date vs. in discussion.</label>
+        <label><input type="checkbox" data-id="d6" /> Who sits in the Bowden session besides Vanessa and Terrance.</label>
+      </div>
+      <p class="note">Checkboxes stay in this browser only. They are not synced and are not customer data.</p>
+    </section>
+
+    <section id="owners">
+      <div class="tag">Accountability</div>
+      <h2>Data owners</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Primary pull</th>
+            <th>System of record</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>S-1 EDU / training</td><td>Vanessa</td><td>Salesforce Success Plan; Fast Lane roster</td></tr>
+          <tr><td>S-2 hours saved / $ avoidance</td><td>Vanessa + Terrance</td><td>ES SOC Ops; SOAR; Salesforce / contract</td></tr>
+          <tr><td>T-1 notables / RBA / ATT&amp;CK</td><td>Terrance / CTMR detection lead</td><td>Splunk ES 8.x; MITRE matrix</td></tr>
+          <tr><td>T-2 ingest / MC / TSE</td><td>Terrance + TSE</td><td>Monitoring Console; TSE well-check report</td></tr>
+          <tr><td>T-3 support cases</td><td>Vanessa</td><td>Splunk Support + Salesforce cases</td></tr>
+          <tr><td>T-4 30/60/90</td><td>Terrance + Luis Lector</td><td>Joint roadmap; TAM hours log</td></tr>
+          <tr><td>Bowden one-pager</td><td>[single owner]</td><td>This brief, stripped to one page</td></tr>
+        </tbody>
+      </table>
+      <p class="note">This is not a validated architecture and not a substitute for live Salesforce, Support, or ES data. Do not forward outside the account team until numbers replace sample fields.</p>
+    </section>
+  </main>
+
+  <footer class="app">
+    Action: Vanessa / Terrance return the one-pager with brackets filled NLT the Bowden session date.
+  </footer>
+  <script src="app.js"></script>
 </body>
 </html>
